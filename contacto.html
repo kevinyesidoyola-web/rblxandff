@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contacta con el equipo de GamingZone. Respuestas en menos de 48 horas. Para consultas, sugerencias de artículos, colaboraciones o correcciones de contenido." />
+  <meta name="robots" content="index, follow" />
+  <title>Contacto | GamingZone – Portal de Free Fire y Roblox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
+  <!-- ADSENSE: pega aquí tu script de Google AdSense -->
+  <!-- ANALYTICS: pega aquí tu script de Google Analytics -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="post.css" />
+  <style>
+    /* ── Estilos del formulario de contacto ── */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 2rem;
+      align-items: start;
+    }
+    .contact-form-wrap {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .contact-form-wrap h2 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--c-heading);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--c-border);
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--c-text);
+      letter-spacing: 0.02em;
+    }
+    .form-group label .required {
+      color: var(--c-ff);
+      margin-left: 2px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--c-surface-2);
+      border: 1px solid var(--c-border);
+      border-radius: 6px;
+      padding: 0.7rem 0.9rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--c-text);
+      width: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--c-text-muted);
+      opacity: 0.7;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--c-rbx);
+      box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.12);
+    }
+    .form-group select option {
+      background: var(--c-surface-2);
+      color: var(--c-text);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 140px;
+      line-height: 1.65;
+    }
+    .form-group .field-hint {
+      font-size: 0.75rem;
+      color: var(--c-text-muted);
+    }
+    .form-privacy {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-privacy input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      accent-color: var(--c-rbx);
+      cursor: pointer;
+    }
+    .form-privacy label {
+      font-size: 0.8rem;
+      color: var(--c-text-muted);
+      line-height: 1.55;
+      cursor: pointer;
+    }
+    .form-privacy a { color: var(--c-rbx); text-decoration: underline; }
+    .btn-submit {
+      width: 100%;
+      padding: 0.85rem;
+      font-size: 0.85rem;
+    }
+    /* Info cards de contacto */
+    .contact-info-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-info-card {
+      background: var(--c-surface);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: border-color 0.2s ease;
+    }
+    .contact-info-card:hover { border-color: rgba(255,255,255,0.1); }
+    .contact-info-card__icon { font-size: 1.6rem; flex-shrink: 0; }
+    .contact-info-card__title {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--c-heading);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .contact-info-card p {
+      font-size: 0.82rem;
+      color: var(--c-text-muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .contact-info-card a { color: var(--c-rbx); text-decoration: underline; }
+    /* Mensaje de éxito (oculto por defecto) */
+    .form-success { display: none; }
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span class="logo-icon">🎮</span><span class="logo-text">Gaming<em>Zone</em></span></a>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" role="navigation" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="codigos-free-fire-abril-2026.html">Códigos FF</a></li>
+          <li><a href="como-conseguir-robux-gratis-de-forma-segura-2026.html">Guías Roblox</a></li>
+          <li><a href="eventos.html">Eventos</a></li>
+          <li><a href="seguridad.html">Seguridad</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container" style="padding-block: 2.5rem;">
+
+      <nav class="breadcrumb" aria-label="Ruta de navegación" style="margin-bottom:1.5rem;">
+        <ol>
+          <li><a href="index.html">Inicio</a></li>
+          <li aria-current="page">Contacto</li>
+        </ol>
+      </nav>
+
+      <!-- Cabecera de página -->
+      <div style="margin-bottom:2rem;">
+        <h1 style="font-family:var(--font-display);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:var(--c-heading);letter-spacing:-0.02em;margin-bottom:0.5rem;">Contacto</h1>
+        <p style="color:var(--c-text-muted);font-size:1rem;max-width:600px;">¿Tienes una pregunta, sugerencia o encontraste un error en algún artículo? Escríbenos. Respondemos <strong style="color:var(--c-text);">todos los mensajes en menos de 48 horas</strong> en días laborables.</p>
+      </div>
+
+      <div class="contact-layout">
+
+        <!-- FORMULARIO -->
+        <div class="contact-form-wrap">
+          <h2>✉️ Envíanos un mensaje</h2>
+
+          <!--
+            NOTA PARA EL DESARROLLADOR:
+            Este formulario usa el atributo action apuntando a un servicio de formularios externo.
+            Opciones recomendadas para sitios estáticos:
+            - Formspree: action="https://formspree.io/f/XXXXXXXX"
+            - Netlify Forms: añade el atributo netlify al tag <form>
+            - Web3Forms: action="https://api.web3forms.com/submit"
+            Sustituye el action con tu endpoint real antes de publicar.
+          -->
+          <form id="contact-form" action="https://formspree.io/f/XXXXXXXX" method="POST" novalidate>
+
+            <!-- Token anti-spam (para Formspree u otros servicios) -->
+            <input type="hidden" name="_subject" value="Nuevo mensaje desde GamingZone" />
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <div class="form-group">
+              <label for="contact-name">Nombre <span class="required">*</span></label>
+              <input
+                type="text"
+                id="contact-name"
+                name="nombre"
+                placeholder="Tu nombre"
+                required
+                autocomplete="given-name"
+                minlength="2"
+                maxlength="80"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email">Correo electrónico <span class="required">*</span></label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                placeholder="tucorreo@ejemplo.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject">Asunto <span class="required">*</span></label>
+              <select id="contact-subject" name="asunto" required>
+                <option value="" disabled selected>Selecciona el motivo de tu consulta</option>
+                <option value="sugerencia-articulo">💡 Sugerencia de artículo o tema</option>
+                <option value="error-contenido">🔧 Error o información desactualizada</option>
+                <option value="codigo-caducado">🎁 Código de canje caducado</option>
+                <option value="colaboracion">🤝 Propuesta de colaboración</option>
+                <option value="publicidad">📢 Publicidad en GamingZone</option>
+                <option value="privacidad">🔒 Solicitud de privacidad / RGPD</option>
+                <option value="otro">❓ Otro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Mensaje <span class="required">*</span></label>
+              <textarea
+                id="contact-message"
+                name="mensaje"
+                placeholder="Escribe aquí tu mensaje con el mayor detalle posible. Si reportas un código caducado, indícanos cuál es y en qué artículo lo encontraste."
+                required
+                minlength="20"
+                maxlength="2000"
+              ></textarea>
+              <span class="field-hint">Mínimo 20 caracteres. Máximo 2.000.</span>
+            </div>
+
+            <div class="form-privacy">
+              <input type="checkbox" id="privacy-check" name="privacidad" value="acepto" required />
+              <label for="privacy-check">
+                He leído y acepto la <a href="politica-de-privacidad.html" target="_blank">Política de Privacidad</a> de GamingZone. Entiendo que mis datos serán utilizados únicamente para responder a mi consulta y no serán cedidos a terceros. <span class="required">*</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn-submit">Enviar mensaje →</button>
+          </form>
+
+          <!-- Mensaje de éxito (se muestra con JS tras el envío) -->
+          <div class="form-success post-alert post-alert--success" id="form-success-msg" role="alert">
+            <span class="alert-icon">✅</span>
+            <div>
+              <strong>¡Mensaje enviado con éxito!</strong> Hemos recibido tu consulta y te responderemos en menos de 48 horas al correo que nos has proporcionado. Gracias por escribirnos.
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETAS DE INFORMACIÓN -->
+        <div class="contact-info-cards">
+
+          <div class="contact-info-card">
+            <span class="contact-info-card__icon">⏰</span>
+            <div>
+              <p class="contact-info-card__title">Tiempo de respuesta</p>
+              <p>Respondemos todos los mensajes en un plazo máximo de <strong>48 horas en días laborables</strong> (lunes a viernes). Los mensajes recibidos el fin de semana se responden el lunes siguiente.</p>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <span class="contact-info-card__icon">🎁</span>
+            <div>
+              <p class="contact-info-card__title">Códigos caducados</p>
+              <p>Si encuentras un código de Free Fire o Roblox en nuestro sitio que ya no funciona, por favor indícanos en el formulario cuál es y en qué artículo aparece. Lo verificamos y actualizamos en menos de 24 horas.</p>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <span class="contact-info-card__icon">🤝</span>
+            <div>
+              <p class="contact-info-card__title">Colaboraciones y prensa</p>
+              <p>Si representas a una empresa, marca o producto relacionado con el gaming y quieres explorar una colaboración, selecciona el asunto "Propuesta de colaboración" en el formulario. Evaluamos todas las propuestas.</p>
+            </div>
+          </div>
+
+          <div class="contact-info-card">
+            <span class="contact-info-card__icon">🔒</span>
+            <div>
+              <p class="contact-info-card__title">Solicitudes de privacidad</p>
+              <p>Para ejercer tus derechos de acceso, rectificación, supresión u oposición al tratamiento de tus datos personales, usa el asunto "Solicitud de privacidad / RGPD". Consulta también nuestra <a href="politica-de-privacidad.html">Política de Privacidad</a>.</p>
+            </div>
+          </div>
+
+          <div class="post-alert post-alert--warning" style="margin:0;">
+            <span class="alert-icon">⚠️</span>
+            <div>
+              <strong>No ofrecemos soporte técnico de juegos.</strong> GamingZone es un blog informativo independiente. No podemos ayudarte a recuperar cuentas de Free Fire o Roblox, ni tenemos acceso a datos de ninguna plataforma de juego. Para soporte técnico dirígete al soporte oficial de <a href="https://support.freefiremobile.com" rel="noopener noreferrer" target="_blank">Garena</a> o <a href="https://en.help.roblox.com" rel="noopener noreferrer" target="_blank">Roblox</a>.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand"><a href="index.html" class="logo"><span class="logo-icon">🎮</span><span class="logo-text">Gaming<em>Zone</em></span></a><p>Tu fuente de información actualizada sobre Free Fire y Roblox. Contenido creado por jugadores, para jugadores.</p></div>
+      <nav class="footer-nav" aria-label="Legal"><h3>Legal &amp; Info</h3><ul><li><a href="sobre-nosotros.html">Sobre Nosotros</a></li><li><a href="contacto.html" aria-current="page">Contacto</a></li><li><a href="politica-de-privacidad.html">Política de Privacidad</a></li><li><a href="politica-de-cookies.html">Política de Cookies</a></li><li><a href="aviso-legal.html">Aviso Legal</a></li></ul></nav>
+      <nav class="footer-nav" aria-label="Secciones"><h3>Secciones</h3><ul><li><a href="codigos-free-fire-abril-2026.html">Códigos Free Fire</a></li><li><a href="como-conseguir-robux-gratis-de-forma-segura-2026.html">Guías Roblox</a></li><li><a href="eventos.html">Eventos</a></li><li><a href="seguridad.html">Seguridad</a></li><li><a href="free-fire-vs-roblox-shooters-comparativa-2026.html">Comparativas</a></li></ul></nav>
+    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><p>&copy; 2026 GamingZone. Todos los derechos reservados. Este sitio no está afiliado con Garena, Roblox Corporation ni ninguna empresa relacionada.</p></div></div>
+  </footer>
+
+  <script>
+    // Hamburger
+    (function(){var t=document.querySelector('.nav-toggle'),n=document.querySelector('.main-nav');if(!t||!n)return;t.addEventListener('click',function(){var e=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',String(!e));n.classList.toggle('is-open');t.classList.toggle('is-active');});})();
+    // Mostrar mensaje de éxito si Formspree redirige con ?success
+    (function(){
+      if(window.location.search.indexOf('success')>-1){
+        var form=document.getElementById('contact-form');
+        var msg=document.getElementById('form-success-msg');
+        if(form&&msg){form.style.display='none';msg.style.display='flex';}
+      }
+    })();
+  </script>
+</body>
+</html>
